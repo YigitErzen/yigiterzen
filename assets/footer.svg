@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="132" viewBox="0 0 960 132" role="img" aria-labelledby="title">
+  <title id="title">Always learning. Always building.</title>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".52">
+      <stop stop-color="#0D1117"/><stop offset=".37" stop-color="#151D39"/>
+      <stop offset=".71" stop-color="#225E94"/><stop offset="1" stop-color="#59398F"/>
+    </linearGradient>
+    <linearGradient id="line"><stop stop-color="#79C0FF"/><stop offset="1" stop-color="#A78BFA"/></linearGradient>
+  </defs>
+  <path d="M0 30C196 4 299 10 457 25S762 61 960 15V112Q960 132 940 132H20Q0 132 0 112Z" fill="url(#surface)"/>
+  <path d="M0 37C196 11 299 17 457 32S762 68 960 22" fill="none" stroke="url(#line)" stroke-opacity=".55"/>
+  <text x="480" y="91" text-anchor="middle" font-family="system-ui,sans-serif" font-size="29" font-weight="620" fill="#E6EDF3">Always learning. Always building.</text>
+</svg>

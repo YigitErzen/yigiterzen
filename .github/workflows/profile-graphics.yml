@@ -1,0 +1,77 @@
+name: Refresh profile graphics
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "27 03 * * *"
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/profile-graphics.yml"
+      - ".github/scripts/profile_stats.py"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: profile-graphics
+  cancel-in-progress: false
+
+jobs:
+  generate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
+      - name: Generate statistics and contribution activity
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          PROFILE_OWNER: ${{ github.repository_owner }}
+        run: python3 .github/scripts/profile_stats.py "$PROFILE_OWNER" generated
+      - name: Generate both contribution snake variants
+        uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
+        with:
+          github_user_name: ${{ github.repository_owner }}
+          outputs: |
+            generated/snake-light.svg?palette=github-light&color_snake=#7046C5&color_dots=#E7EDF6,#BAD9F7,#75ACE8,#5F73CC,#59398F
+            generated/snake-dark.svg?palette=github-dark&color_snake=#C4B5FD&color_dots=#242D46,#275481,#2F77B5,#7563CF,#B69DFF
+      - name: Validate and publish graphics
+        shell: bash
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import xml.etree.ElementTree as ET
+
+          for name in ("stats", "languages", "activity", "snake-light", "snake-dark"):
+              path = Path("generated", name + ".svg")
+              if ET.parse(path).getroot().tag != "{http://www.w3.org/2000/svg}svg":
+                  raise SystemExit(f"Invalid SVG root in {path}")
+          PY
+
+          branch=profile-assets
+          parent=()
+          export GIT_INDEX_FILE="$RUNNER_TEMP/profile-graphics.index"
+          if git ls-remote --exit-code --heads origin "refs/heads/$branch"; then
+            git fetch --no-tags origin "$branch"
+            parent=(-p FETCH_HEAD)
+            git read-tree FETCH_HEAD
+          else
+            status=$?
+            if [ "$status" -ne 2 ]; then
+              exit "$status"
+            fi
+            git read-tree --empty
+          fi
+
+          for name in stats languages activity snake-light snake-dark; do
+            blob=$(git hash-object -w "generated/$name.svg")
+            git update-index --add --cacheinfo "100644,$blob,$name.svg"
+          done
+          tree=$(git write-tree)
+          if [ "${#parent[@]}" -gt 0 ] && [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            exit 0
+          fi
+          commit=$(git -c user.name='github-actions[bot]' \
+            -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit-tree "$tree" "${parent[@]}" -m "Refresh profile graphics")
+          git push origin "$commit:refs/heads/$branch"

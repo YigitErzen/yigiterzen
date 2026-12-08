@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="316" viewBox="0 0 960 316" role="img" aria-labelledby="title desc">
+  <title id="title">Yiğit Erzen · Robotics, AI and Software</title>
+  <desc id="desc">Building intelligent systems for the physical world. Computer Engineering student, robotics and AI enthusiast, and mobile app developer.</desc>
+  <defs>
+    <linearGradient id="surface" x2="1" y2=".52" gradientUnits="objectBoundingBox">
+      <stop stop-color="#0D1117"/><stop offset=".37" stop-color="#151D39"/>
+      <stop offset=".71" stop-color="#225E94"/><stop offset="1" stop-color="#59398F"/>
+    </linearGradient>
+    <linearGradient id="trace" x2="1" y2="1">
+      <stop stop-color="#79C0FF"/><stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#79C0FF" stop-opacity="0"/><stop offset=".52" stop-color="#79C0FF"/>
+      <stop offset="1" stop-color="#A78BFA"/>
+    </linearGradient>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <path d="M24 0H0V24" fill="none" stroke="#B9C5D4" stroke-opacity=".12"/>
+    </pattern>
+    <clipPath id="shape"><path d="M20 0H940Q960 0 960 20V263C764 243 668 327 463 311C292 297 195 264 0 291V20Q0 0 20 0Z"/></clipPath>
+    <clipPath id="typing"><rect class="reveal" x="65" y="229" width="386" height="28"/></clipPath>
+  </defs>
+  <style>
+    .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
+    .role{opacity:0;animation:phrase 20s infinite}
+    .role:nth-child(2){animation-delay:5s}
+    .role:nth-child(3){animation-delay:10s}
+    .role:nth-child(4){animation-delay:15s}
+    .reveal{transform-origin:65px 0;animation:type 5s infinite}
+    .pulse{stroke-dasharray:14 550;animation:flow 9s linear infinite}
+    @keyframes type{0%{transform:scaleX(0)} 27%,84%{transform:scaleX(1)} 94%{transform:scaleX(0)} 100%{transform:scaleX(0)}}
+    @keyframes phrase{0%,23.99%{opacity:1} 24%,100%{opacity:0}}
+    @keyframes flow{to{stroke-dashoffset:-564}}
+    @media(prefers-reduced-motion:reduce){
+      .reveal,.role,.pulse{animation:none}
+      .role:first-child{opacity:1}
+      .pulse{display:none}
+    }
+  </style>
+  <g clip-path="url(#shape)">
+    <path fill="url(#surface)" d="M0 0h960v316H0z"/>
+    <path fill="url(#grid)" opacity=".63" d="M493 0h467v316H493z"/>
+    <path d="M596 0h364v316H376z" fill="#0D1117" opacity=".12"/>
+    <g fill="none" stroke="url(#trace)" stroke-width="1.4" opacity=".58">
+      <path d="M960 43H808l-70 69H591l-29-29h-42M960 81H836l-80 80H638l-29-29h-53M960 118H858l-87 87h-91l-35 35h-68M960 204h-82l-47 47h-88l-35 35h-79M960 244h-65l-45 45h-70M859 0v16l-26 26"/>
+      <path d="M754 68l25-25h21m9 95 29-29h39M783 225l22-22h39l45-45h71"/>
+      <path d="M960 81H836l-80 80H638l-29-29h-53" class="pulse" stroke="#E6EDF3" stroke-width="2.4"/>
+      <circle cx="520" cy="83" r="4"/><circle cx="556" cy="132" r="4"/><circle cx="577" cy="240" r="4"/><circle cx="629" cy="286" r="4"/><circle cx="754" cy="68" r="4"/><circle cx="783" cy="225" r="3"/>
+    </g>
+    <path d="M-10 281C175 249 266 286 455 300C683 319 771 226 970 254V330H-10Z" fill="#0D1117" opacity=".28"/>
+    <path d="M-10 284C169 254 283 288 463 303C670 321 772 234 970 259" fill="none" stroke="url(#edge)" stroke-width="1.3" opacity=".7"/>
+  </g>
+  <text x="64" y="74" class="mono" fill="#79C0FF" font-size="24" font-weight="700" letter-spacing="3">ROBOTICS · AI · SOFTWARE</text>
+  <text x="59" y="151" fill="#E6EDF3" font-family="system-ui, sans-serif" font-size="83" font-weight="750" letter-spacing="-3">Yiğit Erzen</text>
+  <text x="64" y="197" fill="#E6EDF3" font-family="system-ui, sans-serif" font-size="29">Building intelligent systems for the physical world.</text>
+  <g clip-path="url(#typing)" font-size="22" fill="#D1C2FF" class="mono">
+    <text class="role" x="65" y="251">Computer Engineering Student</text>
+    <text class="role" x="65" y="251">Robotics &amp; AI Enthusiast</text>
+    <text class="role" x="65" y="251">Mobile App Developer</text>
+    <text class="role" x="65" y="251">Building Intelligent Systems</text>
+  </g>
+</svg>
