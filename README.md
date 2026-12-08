@@ -75,7 +75,10 @@ I'm a Computer Engineering student interested in robotics, artificial intelligen
   <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/languages.svg" width="408" alt="Most used languages by repository code bytes">
 </p>
 
-<img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year">
+<picture>
+  <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/activity-mobile.svg">
+  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year">
+</picture>
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/snake-dark.svg">
@@ -83,6 +86,6 @@ I'm a Computer Engineering student interested in robotics, artificial intelligen
   <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/snake-light.svg" width="100%" alt="Animated lavender snake across the GitHub contribution grid">
 </picture>
 
-[View contribution history](https://github.com/YigitErzen#contribution-activity)
+[View contribution history](https://github.com/YigitErzen#js-contribution-activity-description)
 
 <img src="assets/footer.svg" width="100%" alt="Always learning. Always building.">
