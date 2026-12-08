@@ -52,6 +52,8 @@ def public_repositories(login):
     page = 1
     while True:
         batch = request(f"/users/{quote(login, safe='')}/repos?type=owner&per_page=100&page={page}")
+        if not isinstance(batch, list):
+            raise RuntimeError("GitHub did not return public repository data")
         yield from (repo for repo in batch if not repo["private"])
         if len(batch) < 100:
             break
@@ -112,31 +114,47 @@ def card(width, height, heading, subtitle, contents, description):
 '''
 
 
+def count(value, metric):
+    if type(value) is not int or value < 0:
+        raise RuntimeError(f"GitHub did not return a valid count for {metric}")
+    return value
+
+
 def summary_card(collection, repos, counts):
     current, longest = streaks(counts)
+    calendar = collection["contributionCalendar"]
     metrics = [
-        ("Stars received", sum(repo["stargazers_count"] for repo in repos)),
-        ("Public repos", len(repos)),
-        ("Contributions", collection["contributionCalendar"]["totalContributions"]),
-        ("Commits", collection["totalCommitContributions"]),
-        ("Pull requests", collection["totalPullRequestContributions"]),
-        ("Issues opened", collection["totalIssueContributions"]),
-        ("Current streak", f"{current} d"),
-        ("Longest streak", f"{longest} d"),
-        ("PR reviews", collection["totalPullRequestReviewContributions"]),
+        ("Contributions", f'{count(calendar.get("totalContributions"), "contributions"):,}', ACCENT),
+        ("Public repos", f"{len(repos):,}", ACCENT),
+        ("Commits", f'{count(collection.get("totalCommitContributions"), "commits"):,}', ACCENT),
+        ("Current streak", f"{current} d", LAVENDER),
+        ("Longest streak", f"{longest} d", LAVENDER),
     ]
+    secondary = [
+        ("Stars received", sum(count(repo.get("stargazers_count"), "stars received") for repo in repos)),
+        ("Pull requests", count(collection.get("totalPullRequestContributions"), "pull requests")),
+        ("Issues opened", count(collection.get("totalIssueContributions"), "issues opened")),
+        ("PR reviews", count(collection.get("totalPullRequestReviewContributions"), "PR reviews")),
+    ]
+    metrics.extend((name, f"{value:,}", ACCENT) for name, value in secondary if value > 0)
+
+    rows = (len(metrics) + 2) // 3
+    columns, extra = divmod(len(metrics), rows)
     contents = []
-    for index, (name, value) in enumerate(metrics):
-        x = 20 + (index % 3) * 134
-        y = 88 + (index // 3) * 62
-        if isinstance(value, int):
-            value = f"{value:,}"
-        contents += [
-            label(x, y, value, 25, ACCENT if index < 6 else LAVENDER, 700),
-            label(x, y + 18, name, 12, MUTED, 550),
-        ]
-    description = "; ".join(f"{name}: {value}" for name, value in metrics)
-    return card(420, 244, "GitHub statistics", "Contributions and streaks · rolling year", "\n".join(contents), description)
+    offset = 0
+    for row in range(rows):
+        cells = columns + (row < extra)
+        y = 79 + round((row + 0.5) * 144 / rows)
+        for index, (name, value, color) in enumerate(metrics[offset:offset + cells]):
+            x = 20 + round((index + 0.5) * 380 / cells)
+            contents.extend((
+                label(x, y, value, 25, color, 700, "middle"),
+                label(x, y + 18, name, 12, MUTED, 550, "middle"),
+            ))
+        offset += cells
+
+    description = "; ".join(f"{name}: {value}" for name, value, _ in metrics)
+    return card(420, 244, "GitHub statistics", "Activity and streaks · rolling year", "\n".join(contents), description)
 
 
 def language_card(languages):
@@ -208,7 +226,7 @@ def main(login, output):
     collection, repos, languages = statistics(login)
     calendar = collection["contributionCalendar"]
     counts = {
-        date.fromisoformat(day["date"]): day["contributionCount"]
+        date.fromisoformat(day["date"]): count(day.get("contributionCount"), "daily contributions")
         for week in calendar["weeks"] for day in week["contributionDays"]
     }
     if not counts:

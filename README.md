@@ -11,18 +11,10 @@ I'm a Computer Engineering student interested in robotics, artificial intelligen
 
 ## Education & experience
 
-**Istanbul University-Cerrahpaşa**<br>Computer Engineering · 2024–2028 (expected)
-
-**TU Wien**<br>Robotics & Software Engineering Intern · Vienna, Austria · July–September 2026
-
-## Academic Achievements
-
 <p>
-  <img src="assets/portfolio/yks-percentile.svg" width="408" alt="Approximately top 0.4% among nationwide applicants to Türkiye’s university entrance examination (YKS)">
-  <img src="assets/portfolio/yks-ranking.svg" width="408" alt="14,799th nationally in Türkiye’s university entrance examination (YKS)">
+  <img src="assets/portfolio/education.svg" width="408" alt="Istanbul University-Cerrahpaşa. B.Sc. in Computer Engineering. 2024–2028 (Expected).">
+  <img src="assets/portfolio/tu-wien.svg" width="408" alt="TU Wien. Robotics &amp; Software Engineering Intern. Vienna, Austria. July–September 2026.">
 </p>
-
-The ranking is reported on LinkedIn. The approximate percentage uses nationwide applications.
 
 ## Technologies & tools
 
@@ -71,6 +63,15 @@ The ranking is reported on LinkedIn. The approximate percentage uses nationwide 
   <img src="assets/icons/xcode.svg" width="82" height="34" alt="Xcode">
 </p>
 
+## Published mobile application
+
+<img src="assets/apps/showcase.svg" width="640" alt="Sudoku King. A classic Sudoku puzzle game featuring 500 levels. Flutter, Dart, iOS and Android.">
+
+<p>
+  <a href="https://play.google.com/store/apps/details?id=com.erzenapps.sudokuking"><img src="assets/apps/googleplay.svg" width="144" height="44" alt="Get Sudoku King on Google Play"></a>
+  <a href="https://apps.apple.com/us/app/sudoku-king-classic-sudoku/id6757938438"><img src="assets/apps/apple.svg" width="144" height="44" alt="Get Sudoku King on the App Store"></a>
+</p>
+
 ## Currently Exploring
 
 <p>
@@ -92,15 +93,6 @@ The ranking is reported on LinkedIn. The approximate percentage uses nationwide 
   <a href="https://www.linkedin.com/in/yigiterzen/"><img src="assets/portfolio/view-credentials.svg" width="274" alt="View Credentials on LinkedIn"></a>
 </p>
 
-## Published mobile application
-
-<img src="assets/apps/showcase.svg" width="640" alt="Sudoku King. A classic Sudoku puzzle game featuring 500 levels. Flutter, Dart, iOS and Android.">
-
-<p>
-  <a href="https://play.google.com/store/apps/details?id=com.erzenapps.sudokuking"><img src="assets/apps/googleplay.svg" width="144" height="44" alt="Get Sudoku King on Google Play"></a>
-  <a href="https://apps.apple.com/us/app/sudoku-king-classic-sudoku/id6757938438"><img src="assets/apps/apple.svg" width="144" height="44" alt="Get Sudoku King on the App Store"></a>
-</p>
-
 ## Languages
 
 <p>
@@ -111,7 +103,7 @@ The ranking is reported on LinkedIn. The approximate percentage uses nationwide 
 ## GitHub statistics & activity
 
 <p>
-  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/stats.svg" width="408" alt="GitHub statistics, including contributions and streaks">
+  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/stats.svg" width="408" alt="GitHub statistics, including contributions and streaks">
   <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/languages.svg" width="408" alt="Most used languages by repository code bytes">
 </p>
 

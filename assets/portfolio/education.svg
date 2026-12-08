@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="109" viewBox="0 0 408 109" role="img" aria-labelledby="title description">
+  <title id="title">Istanbul University-Cerrahpaşa</title>
+  <desc id="description">B.Sc. in Computer Engineering. 2024–2028 (Expected).</desc>
+  <defs>
+    <linearGradient id="surface"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="407" height="108" rx="14" fill="url(#surface)" stroke="#40547C"/>
+  <rect x="18" y="18" width="36" height="36" rx="9" fill="#202C4A" stroke="#40547C"/>
+  <g transform="translate(24 24)" fill="none" stroke="#79C0FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="m2 9 10-5 10 5-10 5zM6 11v5q6 5 12 0v-5m4-2v8"/>
+  </g>
+  <g font-family="system-ui, sans-serif">
+    <text x="67" y="35" fill="#E6EDF3" font-size="20" font-weight="690">Istanbul University-Cerrahpaşa</text>
+    <text x="67" y="62" fill="#E6EDF3" font-size="17" font-weight="550">B.Sc. in Computer Engineering</text>
+    <text x="67" y="85" fill="#B9C5D4" font-size="14">2024–2028 (Expected)</text>
+  </g>
+</svg>
