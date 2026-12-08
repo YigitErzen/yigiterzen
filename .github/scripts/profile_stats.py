@@ -168,34 +168,39 @@ def language_card(languages):
                 "\n".join(contents), "; ".join(description) or "No language data")
 
 
-def activity_card(calendar, counts):
+def activity_card(calendar, counts, narrow=False):
     scale = ("#242D46", "#275481", "#2F77B5", "#7563CF", "#B69DFF")
+    width, height, step = (440, 340, 14) if narrow else (880, 218, 15)
     weeks = calendar["weeks"]
+    panels = (weeks[:27], weeks[27:]) if narrow else (weeks,)
     contents = []
-    for col, week in enumerate(weeks):
-        x = 38 + col * 15
-        for cell in week["contributionDays"]:
-            day = date.fromisoformat(cell["date"])
-            count = cell["contributionCount"]
-            row = (day.weekday() + 1) % 7
-            level = sum(count >= bound for bound in (1, 4, 9, 16))
-            y = 79 + row * 15
-            contents.append(
-                f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{scale[level]}">'
-                f'<title>{day.isoformat()}: {count} contributions</title></rect>'
-            )
-            if day.day == 1:
-                contents.append(label(x, 72, day.strftime("%b"), 12, MUTED))
-    for row, name in ((1, "M"), (3, "W"), (5, "F")):
-        contents.append(label(19, 89 + row * 15, name, 11, MUTED))
-    contents.append(label(720, 204, "Less", 12, MUTED))
+    for panel, series in enumerate(panels):
+        top = 79 + panel * 122
+        for col, week in enumerate(series):
+            x = 38 + col * step
+            for cell in week["contributionDays"]:
+                day = date.fromisoformat(cell["date"])
+                count = cell["contributionCount"]
+                row = (day.weekday() + 1) % 7
+                level = sum(count >= bound for bound in (1, 4, 9, 16))
+                y = top + row * step
+                contents.append(
+                    f'<rect x="{x}" y="{y}" width="12" height="12" rx="3" fill="{scale[level]}">'
+                    f'<title>{day.isoformat()}: {count} contributions</title></rect>'
+                )
+                if day.day == 1:
+                    contents.append(label(x, top - 7, day.strftime("%b"), 12, MUTED))
+        for row, name in ((1, "M"), (3, "W"), (5, "F")):
+            contents.append(label(19, top + 10 + row * step, name, 11, MUTED))
+    baseline = height - 14
+    contents.append(label(width - 160, baseline, "Less", 12, MUTED))
     for index, color in enumerate(scale):
-        contents.append(f'<rect x="{752+index*15}" y="194" width="11" height="11" rx="3" fill="{color}"/>')
-    contents.append(label(860, 204, "More", 12, MUTED, anchor="end"))
+        contents.append(f'<rect x="{width-128+index*15}" y="{baseline-10}" width="11" height="11" rx="3" fill="{color}"/>')
+    contents.append(label(width - 20, baseline, "More", 12, MUTED, anchor="end"))
     date_range = f"{min(counts).isoformat()} to {max(counts).isoformat()}"
     total = calendar["totalContributions"]
-    contents.append(label(20, 204, f"{total:,} contributions", 12, MUTED))
-    return card(880, 218, "Contribution activity", date_range, "\n".join(contents),
+    contents.append(label(20, baseline, f"{total:,} contributions", 12, MUTED))
+    return card(width, height, "Contribution activity", date_range, "\n".join(contents),
                 f"{total:,} GitHub contributions from {date_range}")
 
 
@@ -212,6 +217,7 @@ def main(login, output):
     (output / "stats.svg").write_text(summary_card(collection, repos, counts), encoding="utf-8")
     (output / "languages.svg").write_text(language_card(languages), encoding="utf-8")
     (output / "activity.svg").write_text(activity_card(calendar, counts), encoding="utf-8")
+    (output / "activity-mobile.svg").write_text(activity_card(calendar, counts, narrow=True), encoding="utf-8")
 
 
 if __name__ == "__main__":

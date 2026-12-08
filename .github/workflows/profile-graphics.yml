@@ -42,7 +42,7 @@ jobs:
           from pathlib import Path
           import xml.etree.ElementTree as ET
 
-          for name in ("stats", "languages", "activity", "snake-light", "snake-dark"):
+          for name in ("stats", "languages", "activity", "activity-mobile", "snake-light", "snake-dark"):
               path = Path("generated", name + ".svg")
               if ET.parse(path).getroot().tag != "{http://www.w3.org/2000/svg}svg":
                   raise SystemExit(f"Invalid SVG root in {path}")
@@ -63,7 +63,7 @@ jobs:
             git read-tree --empty
           fi
 
-          for name in stats languages activity snake-light snake-dark; do
+          for name in stats languages activity activity-mobile snake-light snake-dark; do
             blob=$(git hash-object -w "generated/$name.svg")
             git update-index --add --cacheinfo "100644,$blob,$name.svg"
           done

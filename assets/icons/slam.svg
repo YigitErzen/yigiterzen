@@ -1,6 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="49" height="34" viewBox="0 0 49 34">
   <title>SLAM</title>
   <rect x=".5" y=".5" width="48" height="33" rx="8" fill="#151D39" stroke="#40547C"/>
-  
   <text x="10" y="22" font-family="system-ui,sans-serif" font-size="13" font-weight="600" fill="#E6EDF3">SLAM</text>
 </svg>
