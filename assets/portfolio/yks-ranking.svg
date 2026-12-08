@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="119" viewBox="0 0 408 119" role="img" aria-labelledby="title description">
+  <title id="title">14,799th</title>
+  <desc id="description">National Ranking. Türkiye’s university entrance exam (YKS)</desc>
+  <defs>
+    <linearGradient id="surface"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="407" height="118" rx="14" fill="url(#surface)" stroke="#40547C"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="20" y="21" width="36" height="36" rx="9" fill="#202C4A" stroke="#40547C"/><g transform="translate(26 27)" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9" r="5"/><path d="m9 13-3 8 6-3 6 3-3-8m-4-4 1 1 2-2"/></g><text x="72" y="51" fill="#C4B5FD" font-size="31" font-weight="720">14,799th</text><text x="20" y="77" fill="#E6EDF3" font-size="16" font-weight="640">National Ranking</text><text x="20" y="99" fill="#B9C5D4" font-size="14" font-weight="500">Türkiye’s university entrance exam (YKS)</text>
+  </g>
+</svg>

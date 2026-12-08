@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="146" viewBox="0 0 408 146" role="img" aria-labelledby="title description">
+  <title id="title">Anthropic</title>
+  <desc id="description">Anthropic. Claude 101. Claude Code 101. Claude Code in Action</desc>
+  <defs>
+    <linearGradient id="surface"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="407" height="145" rx="14" fill="url(#surface)" stroke="#40547C"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="18" y="16" width="34" height="34" rx="8" fill="#202C4A" stroke="#40547C"/><svg xmlns="http://www.w3.org/2000/svg" fill="#F5C7B2" viewBox="0 0 24 24" x="24" y="22" width="22" height="22"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z" /></svg><text x="65" y="39" fill="#E6EDF3" font-size="21" font-weight="680">Anthropic</text><path d="M18 61H390" stroke="#40547C" stroke-opacity=".72"/><circle cx="22" cy="78" r="2.5" fill="#79C0FF"/><text x="33" y="83" fill="#E6EDF3" font-size="17" font-weight="540">Claude 101</text><circle cx="22" cy="100" r="2.5" fill="#79C0FF"/><text x="33" y="105" fill="#E6EDF3" font-size="17" font-weight="540">Claude Code 101</text><circle cx="22" cy="122" r="2.5" fill="#79C0FF"/><text x="33" y="127" fill="#E6EDF3" font-size="17" font-weight="540">Claude Code in Action</text>
+  </g>
+</svg>

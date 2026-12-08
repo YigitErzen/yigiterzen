@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="408" height="70" viewBox="0 0 408 70" role="img" aria-labelledby="title description">
+  <title id="title">English</title>
+  <desc id="description">Professional working proficiency</desc>
+  <defs>
+    <linearGradient id="surface"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="407" height="69" rx="14" fill="url(#surface)" stroke="#40547C"/>
+  <g font-family="system-ui, sans-serif">
+    <rect x="18" y="17" width="36" height="36" rx="9" fill="#202C4A" stroke="#40547C"/><g transform="translate(24 23)" fill="none" stroke="#C4B5FD" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M4 5h16v11h-8l-5 4v-4H4zM8 9h8m-8 3h5"/></g><text x="68" y="32" fill="#E6EDF3" font-size="21" font-weight="690">English</text><text x="68" y="53" fill="#B9C5D4" font-size="16" font-weight="500">Professional working proficiency</text>
+  </g>
+</svg>

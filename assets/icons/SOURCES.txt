@@ -1,9 +1,10 @@
-Technology and store marks
+Technology, store, platform, and issuer marks
 
 Devicon v2.17.0 — https://github.com/devicons/devicon/tree/v2.17.0
-Simple Icons v16 — https://github.com/simple-icons/simple-icons
+Simple Icons — https://github.com/simple-icons/simple-icons (v16 and the archived LinkedIn mark from v13)
 Nav2 — https://github.com/ros-navigation/navigation2/blob/main/nav2_rviz_plugins/icons/classes/nav2_logo_small.png
 MoveIt 2 — https://github.com/moveit/moveit2/blob/main/moveit_setup_assistant/graphics/moveit_logo.png
+Santander — https://www.santander.com/content/dam/santander-com/images/logo/recursos-back-up/logo_red_mobile_part1.svg
 
-Logos identify the corresponding tools and stores. The accompanying license
+Logos identify the corresponding tools, stores, platforms, and issuers. The accompanying license
 notices cover the upstream artwork from Devicon, Nav2, and MoveIt 2.
