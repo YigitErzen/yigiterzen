@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="244" viewBox="0 0 420 244" role="img" aria-labelledby="title description">
+  <title id="title">GitHub statistics</title>
+  <desc id="description">Stars received: 0; Public repos: 14; Contributions: 574; Commits: 52; Pull requests: 0; Issues opened: 0; Current streak: 1 d; Longest streak: 14 d; PR reviews: 0</desc>
+  <defs><linearGradient id="bg"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient></defs>
+  <rect x=".5" y=".5" width="419" height="243" rx="14" fill="url(#bg)" stroke="#40547C"/>
+  <g font-family="system-ui,sans-serif">
+    <text x="20" y="33" fill="#E6EDF3" font-size="21" font-weight="680" text-anchor="start">GitHub statistics</text>
+    <text x="20" y="53" fill="#B9C5D4" font-size="12" font-weight="500" text-anchor="start">Contributions and streaks · rolling year</text>
+    <text x="20" y="88" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">0</text>
+<text x="20" y="106" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Stars received</text>
+<text x="154" y="88" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">14</text>
+<text x="154" y="106" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Public repos</text>
+<text x="288" y="88" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">574</text>
+<text x="288" y="106" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Contributions</text>
+<text x="20" y="150" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">52</text>
+<text x="20" y="168" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Commits</text>
+<text x="154" y="150" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">0</text>
+<text x="154" y="168" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Pull requests</text>
+<text x="288" y="150" fill="#79C0FF" font-size="25" font-weight="700" text-anchor="start">0</text>
+<text x="288" y="168" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Issues opened</text>
+<text x="20" y="212" fill="#C4B5FD" font-size="25" font-weight="700" text-anchor="start">1 d</text>
+<text x="20" y="230" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Current streak</text>
+<text x="154" y="212" fill="#C4B5FD" font-size="25" font-weight="700" text-anchor="start">14 d</text>
+<text x="154" y="230" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">Longest streak</text>
+<text x="288" y="212" fill="#C4B5FD" font-size="25" font-weight="700" text-anchor="start">0</text>
+<text x="288" y="230" fill="#B9C5D4" font-size="12" font-weight="550" text-anchor="start">PR reviews</text>
+  </g>
+</svg>
