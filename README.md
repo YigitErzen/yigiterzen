@@ -85,7 +85,7 @@ I'm a Computer Engineering student interested in robotics, artificial intelligen
 
 <p>
   <img src="assets/portfolio/google.svg" width="408" alt="Google, March 2025. Introduction to Generative AI, Introduction to Large Language Models, and Introduction to Responsible AI.">
-  <img src="assets/portfolio/anthropic.svg" width="408" alt="Anthropic. Claude 101, Claude Code 101, and Claude Code in Action.">
+  <img src="assets/portfolio/anthropic.svg" width="408" alt="Anthropic, August 2026. Claude 101, Claude Code 101, and Claude Code in Action.">
   <img src="assets/portfolio/santander.svg" width="408" alt="Santander, August 2025. High-Performance Leadership: Lessons from Formula 1.">
 </p>
 
