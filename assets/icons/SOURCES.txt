@@ -1,0 +1,9 @@
+Technology and store marks
+
+Devicon v2.17.0 — https://github.com/devicons/devicon/tree/v2.17.0
+Simple Icons v16 — https://github.com/simple-icons/simple-icons
+Nav2 — https://github.com/ros-navigation/navigation2/blob/main/nav2_rviz_plugins/icons/classes/nav2_logo_small.png
+MoveIt 2 — https://github.com/moveit/moveit2/blob/main/moveit_setup_assistant/graphics/moveit_logo.png
+
+Logos identify the corresponding tools and stores. The accompanying license
+notices cover the upstream artwork from Devicon, Nav2, and MoveIt 2.

@@ -22,12 +22,13 @@
   <style>
     .mono{font-family:ui-monospace,Menlo,Consolas,monospace}
     .role{opacity:0;animation:phrase 20s infinite}
+    .role:first-child{opacity:1}
     .role:nth-child(2){animation-delay:5s}
     .role:nth-child(3){animation-delay:10s}
     .role:nth-child(4){animation-delay:15s}
     .reveal{transform-origin:65px 0;animation:type 5s infinite}
     .pulse{stroke-dasharray:14 550;animation:flow 9s linear infinite}
-    @keyframes type{0%{transform:scaleX(0)} 27%,84%{transform:scaleX(1)} 94%{transform:scaleX(0)} 100%{transform:scaleX(0)}}
+    @keyframes type{0%{transform:scaleX(0);animation-timing-function:steps(29,end)} 27%,84%{transform:scaleX(1);animation-timing-function:steps(29,end)} 94%{transform:scaleX(0)} 100%{transform:scaleX(0)}}
     @keyframes phrase{0%,23.99%{opacity:1} 24%,100%{opacity:0}}
     @keyframes flow{to{stroke-dashoffset:-564}}
     @media(prefers-reduced-motion:reduce){
