@@ -2,7 +2,6 @@
 
 <p>
   <a href="https://www.linkedin.com/in/yigiterzen/"><img src="assets/portfolio/linkedin.svg" width="118" alt="Connect with Yiğit Erzen on LinkedIn"></a>
-  <a href="https://github.com/YigitErzen"><img src="assets/portfolio/github.svg" width="105" alt="View YigitErzen on GitHub"></a>
 </p>
 
 ## About Me
