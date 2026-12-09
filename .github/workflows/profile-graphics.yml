@@ -9,8 +9,7 @@ on:
         default: all
         options: [all, statistics, snake]
   schedule:
-    - cron: "7,22,37,52 * * * *" # Statistics, languages, and activity (UTC)
-    - cron: "27 3 * * *" # Contribution snake (UTC)
+    - cron: "7,22,37,52 * * * *" # All profile graphics (UTC)
   push:
     branches: [main]
     paths:
@@ -30,9 +29,9 @@ jobs:
     timeout-minutes: 10
     env:
       GRAPHICS: >-
-        ${{ github.event_name == 'schedule' && github.event.schedule == '27 3 * * *' && 'snake'
-            || github.event_name == 'workflow_dispatch' && inputs.graphics
-            || 'statistics' }}
+        ${{ github.event_name == 'workflow_dispatch' && inputs.graphics
+            || github.event_name == 'push' && 'statistics'
+            || 'all' }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - name: Generate statistics and contribution activity
