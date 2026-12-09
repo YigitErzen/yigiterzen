@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="846" height="167" viewBox="0 0 846 167" role="img" aria-labelledby="title description">
+  <title id="title">Computer Engineering Student</title>
+  <desc id="description">I'm a Computer Engineering student passionate about robotics, artificial intelligence, and software development. I'm particularly interested in Physical AI and autonomous systems that connect the digital and physical worlds.</desc>
+  <defs>
+    <linearGradient id="surface"><stop stop-color="#151D39"/><stop offset="1" stop-color="#0D1117"/></linearGradient>
+  </defs>
+  <rect x=".5" y=".5" width="845" height="166" rx="14" fill="url(#surface)" stroke="#40547C"/>
+  <rect x="22" y="17" width="36" height="36" rx="9" fill="#202C4A" stroke="#40547C"/>
+  <g transform="translate(28 23)" fill="none" stroke="#79C0FF" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="12" cy="8" r="3.25"/>
+    <path d="M5.5 19v-1.3a4 4 0 0 1 4-4h5a4 4 0 0 1 4 4V19"/>
+  </g>
+  <g fill="#E6EDF3" font-family="system-ui, sans-serif" font-size="21" font-weight="690">
+    <text x="70" y="42" xml:space="preserve">Computer Engineering Student</text>
+  </g>
+  <g fill="#E6EDF3" font-family="system-ui, sans-serif" font-size="16.5" font-weight="500">
+    <text x="22" y="77" xml:space="preserve">I'm a Computer Engineering student passionate about<tspan fill="#79C0FF" font-weight="650"> robotics, artificial intelligence,</tspan></text>
+    <text x="22" y="99" xml:space="preserve"><tspan fill="#79C0FF" font-weight="650">and software development.</tspan></text>
+    <text x="22" y="128" xml:space="preserve">I'm particularly interested in <tspan fill="#C4B5FD" font-weight="650">Physical AI and autonomous systems</tspan> that connect</text>
+    <text x="22" y="150" xml:space="preserve">the digital and physical worlds.</text>
+  </g>
+</svg>

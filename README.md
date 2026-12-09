@@ -5,9 +5,13 @@
   <a href="https://github.com/YigitErzen"><img src="assets/portfolio/github.svg" width="105" alt="View YigitErzen on GitHub"></a>
 </p>
 
-## About
+## About Me
 
-I'm a Computer Engineering student interested in robotics, artificial intelligence, and software development. I'm drawn to physical AI and autonomous systems that connect the digital and physical worlds.
+<picture>
+  <source media="(max-width: 490px), (min-width: 768px) and (max-width: 850px)" srcset="assets/portfolio/about-mobile.svg">
+  <source media="(max-width: 1100px)" srcset="assets/portfolio/about-compact.svg">
+  <img src="assets/portfolio/about.svg" width="100%" alt="Computer Engineering Student. I&#x27;m a Computer Engineering student passionate about robotics, artificial intelligence, and software development. I&#x27;m particularly interested in Physical AI and autonomous systems that connect the digital and physical worlds.">
+</picture>
 
 ## Education & experience
 
