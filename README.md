@@ -107,12 +107,12 @@
 
 <p>
   <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/stats.svg" width="408" alt="GitHub statistics, including contributions and streaks">
-  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/languages.svg" width="408" alt="Most used languages by repository code bytes">
+  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/languages.svg" width="408" alt="Most used languages by repository code bytes">
 </p>
 
 <picture>
   <source media="(max-width: 600px)" srcset="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/activity-mobile.svg">
-  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/profile-assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year">
+  <img src="https://raw.githubusercontent.com/YigitErzen/yigiterzen/refs/heads/profile-assets/activity.svg" width="100%" alt="GitHub contribution calendar for the past year">
 </picture>
 
 ### Contribution snake

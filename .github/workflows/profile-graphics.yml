@@ -2,8 +2,15 @@ name: Refresh profile graphics
 
 on:
   workflow_dispatch:
+    inputs:
+      graphics:
+        description: Graphics to regenerate
+        type: choice
+        default: all
+        options: [all, statistics, snake]
   schedule:
-    - cron: "27 03 * * *"
+    - cron: "7,22,37,52 * * * *" # Statistics, languages, and activity (UTC)
+    - cron: "27 3 * * *" # Contribution snake (UTC)
   push:
     branches: [main]
     paths:
@@ -15,20 +22,27 @@ permissions:
 
 concurrency:
   group: profile-graphics
-  cancel-in-progress: false
+  queue: max
 
 jobs:
   generate:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      GRAPHICS: >-
+        ${{ github.event_name == 'schedule' && github.event.schedule == '27 3 * * *' && 'snake'
+            || github.event_name == 'workflow_dispatch' && inputs.graphics
+            || 'statistics' }}
     steps:
       - uses: actions/checkout@de0fac2e4500dabe0009e67214ff5f5447ce83dd # v6.0.2
       - name: Generate statistics and contribution activity
+        if: env.GRAPHICS == 'statistics' || env.GRAPHICS == 'all'
         env:
           GITHUB_TOKEN: ${{ github.token }}
           PROFILE_OWNER: ${{ github.repository_owner }}
         run: python3 .github/scripts/profile_stats.py "$PROFILE_OWNER" generated
       - name: Generate both contribution snake variants
+        if: env.GRAPHICS == 'snake' || env.GRAPHICS == 'all'
         uses: Platane/snk/svg-only@d8f6715049803e982ee5ff501b6b9b7d5deeb09b # v3.5.0
         with:
           github_user_name: ${{ github.repository_owner }}
@@ -38,12 +52,25 @@ jobs:
       - name: Validate and publish graphics
         shell: bash
         run: |
-          python3 - <<'PY'
+          assets=()
+          if [[ "$GRAPHICS" == statistics || "$GRAPHICS" == all ]]; then
+            assets+=(stats.svg languages.svg activity.svg activity-mobile.svg)
+          fi
+          if [[ "$GRAPHICS" == snake || "$GRAPHICS" == all ]]; then
+            assets+=(snake-light.svg snake-dark.svg)
+          fi
+          if (( ${#assets[@]} == 0 )); then
+            echo "Unknown graphics selection: $GRAPHICS" >&2
+            exit 1
+          fi
+
+          python3 - "${assets[@]}" <<'PY'
           from pathlib import Path
+          import sys
           import xml.etree.ElementTree as ET
 
-          for name in ("stats", "languages", "activity", "activity-mobile", "snake-light", "snake-dark"):
-              path = Path("generated", name + ".svg")
+          for name in sys.argv[1:]:
+              path = Path("generated", name)
               if ET.parse(path).getroot().tag != "{http://www.w3.org/2000/svg}svg":
                   raise SystemExit(f"Invalid SVG root in {path}")
           PY
@@ -63,12 +90,13 @@ jobs:
             git read-tree --empty
           fi
 
-          for name in stats languages activity activity-mobile snake-light snake-dark; do
-            blob=$(git hash-object -w "generated/$name.svg")
-            git update-index --add --cacheinfo "100644,$blob,$name.svg"
+          for name in "${assets[@]}"; do
+            blob=$(git hash-object -w "generated/$name")
+            git update-index --add --cacheinfo "100644,$blob,$name"
           done
           tree=$(git write-tree)
           if [ "${#parent[@]}" -gt 0 ] && [ "$tree" = "$(git rev-parse 'FETCH_HEAD^{tree}')" ]; then
+            echo "Selected graphics are unchanged."
             exit 0
           fi
           commit=$(git -c user.name='github-actions[bot]' \
