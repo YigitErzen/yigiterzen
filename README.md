@@ -75,6 +75,20 @@
   <a href="https://apps.apple.com/us/app/sudoku-king-classic-sudoku/id6757938438"><img src="assets/apps/apple.svg" width="144" height="44" alt="Get Sudoku King on the App Store"></a>
 </p>
 
+## Featured data science project
+
+### [Student Performance Analysis](https://github.com/YigitErzen/veri_bilimi_proje)
+
+**Python · pandas · scikit-learn · seaborn**
+
+How useful is 84.7% accuracy if a model misses every student who fails? For my Data Science final project, I explored records from 649 students at two Portuguese schools and compared a random forest with a rule that always predicts a pass.
+
+The forest identified 4 of 25 failures and incorrectly flagged 7 students who passed. The experiment shows why I evaluated both precision and recall alongside accuracy.
+
+[![Average final grades by study time and past failures](https://raw.githubusercontent.com/YigitErzen/veri_bilimi_proje/main/report/figures/06_rq1_studytime_failures.png)](https://github.com/YigitErzen/veri_bilimi_proje/blob/main/report/report.md)
+
+[View the notebook](https://github.com/YigitErzen/veri_bilimi_proje/blob/main/student_performance.ipynb) · [Read the report](https://github.com/YigitErzen/veri_bilimi_proje/blob/main/report/report.md) · [AI-assisted development](https://github.com/YigitErzen/veri_bilimi_proje/blob/main/DEVELOPMENT.md)
+
 ## Currently Exploring
 
 <p>
